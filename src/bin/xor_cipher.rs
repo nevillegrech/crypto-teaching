@@ -1,6 +1,5 @@
-use aes::cipher::{BlockCipherEncrypt, KeyInit};
-use aes::{Aes128, Block};
-use image::RgbImage;
+// Repeating-key XOR, and finding the key length with the index of coincidence.
+// Run with: cargo run --bin xor_cipher
 
 // Repeating-key XOR: the same operation encrypts and decrypts arbitrary bytes.
 fn xor(text: &[u8], key: &[u8]) -> Vec<u8> {
@@ -28,7 +27,7 @@ fn score(text: &[u8], period: usize) -> f64 {
     }).sum::<f64>() / period as f64
 }
 
-fn xor_cipher() {
+fn main() {
     let text = b"live mine laugh hello";
     let encrypted = xor(text, b"abcde");
     let decrypted = xor(&encrypted, b"abcde");
@@ -74,31 +73,4 @@ fn xor_cipher() {
 
 
     println!();
-}
-
-
-
-fn main() {
-    xor_cipher();
-}
-
-fn aes_ecb_example() {
-    let img = image::open("penguin.png").expect("file not found").to_rgb8();
-    let (w, h) = img.dimensions();
-    let mut pixels = img.into_raw();
-    // DELETE FROM HERE
-    println!("Hello, world {}!", pixels.len() % 16);
-    let key = b"YELLOW SUBSUBSUB";
-    let cipher = Aes128::new_from_slice(key).unwrap();
-
-    for chunk in pixels.chunks_mut(16) {
-        let mut b = *Block::from_slice(chunk);
-        cipher.encrypt_block(&mut b);
-        chunk.copy_from_slice(&b);
-    }
-    // DELETE UP TO HERE
-    RgbImage::from_raw(w, h, pixels)
-        .expect("unchanged pixel count")
-        .save("ecb-rust.png")
-        .expect("failed saving image");
 }

@@ -3,6 +3,11 @@ name = "crypto-teaching"
 version = "0.1.0"
 edition = "2024"
 
+# One program per practical, in src/bin/. Run one with: cargo run --bin <name>
+# Code that programs share is a module listed in src/lib.rs, such as libmd5.
+
 [dependencies]
 aes = "0.9"
+hex = "0.4"
 image = { version = "0.25", default-features = false, features = ["png"] }
+md-5 = "0.11"
